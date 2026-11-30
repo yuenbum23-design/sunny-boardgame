@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="전주 남녀 회원제 보드게임 모임. 매일 저녁 7시 반, 4명 이상 모이면 열립니다. 월 회원비 남녀 동일 20,000원.">
+<meta property="og:title" content="써니 보드게임">
+<meta property="og:description" content="전주 남녀 회원제 보드게임 모임 · 매일 19:30 · 4명 모이면 개최 · 월 20,000원">
+<meta property="og:type" content="website">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>써니 보드게임</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -220,8 +223,8 @@ form.apply { margin: 6px; padding: clamp(1.4rem, 3.5vw, 2.4rem); display: grid; 
 .form-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--brass); }
 .form-top h3 { font-size: 1.45rem; }
 .form-top p { font-size: .86rem; color: var(--muted); }
-.apply b.req { color: var(--seal); font-weight: 400; }
-.apply em.opt { font-style: normal; font-size: .78rem; color: var(--muted); margin-left: .3em; }
+b.req { color: var(--seal); font-weight: 400; }
+em.opt { font-style: normal; font-size: .78rem; color: var(--muted); margin-left: .3em; }
 .fgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.6rem, 4vw, 3rem); }
 fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 1rem; align-content: start; min-width: 0; }
 fieldset legend { display: flex; align-items: center; gap: .6rem; width: 100%; font-family: var(--f-display); font-size: 1.08rem; padding-bottom: .55rem; margin-bottom: .9rem; border-bottom: 1px solid var(--line); }
@@ -256,6 +259,32 @@ label small { font-weight: 400; font-size: .8rem; color: var(--muted); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
 @media (max-width: 860px) { .fgrid { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .row2 { grid-template-columns: 1fr; } .seg.three { --n: 1; } .seg.kinds { --n: 2; } .seg.days label { font-size: .88rem; } }
+
+.sec:not(.alt) input, .sec:not(.alt) select, .sec:not(.alt) .seg label { background: var(--paper); }
+.sec:not(.alt) .seg label:has(input:checked) { background: var(--felt-soft); }
+
+/* 모임 참가: 날짜별 신청 현황 */
+.attend { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
+.attend-left { display: grid; gap: .8rem; min-width: 0; }
+.board { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--brass); }
+.board li { border-bottom: 1px solid var(--line); }
+.board button { appearance: none; width: 100%; background: none; border: 0; color: var(--ink); font: inherit; cursor: pointer; display: grid; grid-template-columns: 6.4rem minmax(0, 9rem) minmax(0, 1fr); gap: .9rem; align-items: center; padding: .7rem .4rem; text-align: left; }
+.board button:hover { background: color-mix(in srgb, var(--felt) 6%, transparent); }
+.board button[aria-pressed="true"] { background: var(--felt-soft); box-shadow: inset 2px 0 0 var(--felt); }
+.board .bd { font-family: var(--f-latin); font-size: 1.35rem; font-weight: 500; white-space: nowrap; line-height: 1.2; }
+.board .bd small { font-family: var(--f-sans); font-size: .8rem; color: var(--muted); margin-left: .3em; }
+.board li.sat .bd small { color: var(--felt); } .board li.sun .bd small { color: var(--seal); }
+.pips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.pips i { height: 8px; background: var(--line); }
+.pips i.on { background: var(--felt); }
+.board .st { font-size: .86rem; color: var(--muted); text-align: right; }
+.board li.ok .st { color: var(--felt); font-weight: 500; }
+.tag.ok { background: var(--felt); color: var(--felt-ink); }
+.live-note { font-size: .8rem; color: var(--muted); }
+form.attend-form { margin: 6px; padding: clamp(1.3rem, 3vw, 2rem); display: grid; gap: 1rem; min-width: 0; }
+form.attend-form .form-top h3 { font-size: 1.3rem; }
+@media (max-width: 860px) { .attend { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .board button { grid-template-columns: auto minmax(0, 1fr); } .board .st { grid-column: 1 / -1; text-align: left; } }
 
 /* 자주 묻는 질문 */
 .faq { border-top: 1px solid var(--brass); }
@@ -310,6 +339,7 @@ footer a:hover { text-decoration: underline; }
       <a href="#how">모임 방식</a>
       <a href="#games">게임</a>
       <a href="#membership">회원권</a>
+      <a href="#attend">모임 참가</a>
       <a href="#apply">가입 신청</a>
       <a href="#faq">자주 묻는 질문</a>
     </nav>
@@ -373,7 +403,7 @@ footer a:hover { text-decoration: underline; }
         </div>
         <p class="fee-banner"><span>월 회원비 · 남녀 동일</span><span><b>20,000</b>원</span></p>
         <ul class="sessions" id="sessions"></ul>
-        <p class="panel-foot">매일 저녁 7시 반에 시작하며, 그날 참가를 신청한 회원이 4명 이상이면 열립니다. 날짜를 누르면 가입 신청서로 이동합니다.</p>
+        <p class="panel-foot">매일 저녁 7시 반에 시작하며, 그날 참가를 신청한 회원이 4명 이상이면 열립니다. 날짜를 누르면 참가 신청으로 이동합니다.</p>
       </aside>
     </div>
 
@@ -393,11 +423,11 @@ footer a:hover { text-decoration: underline; }
       <div class="sec-body">
         <div class="sec-head">
           <h2 id="how-title">하고 싶은 날 신청하고, 모인 인원에 맞춰 테이블을 나눕니다</h2>
-          <p>회원 단톡방에서 그날 모임에 참가 신청을 받습니다. 4명이 넘으면 모임이 확정되고, 인원에 맞는 게임을 호스트가 골라 둡니다. 모임은 매일 저녁 7시 반에 시작합니다.</p>
+          <p>회원은 홈페이지의 모임 참가에서 하고 싶은 날을 골라 신청합니다. 4명이 되면 그날 모임이 확정되고, 인원에 맞는 게임을 호스트가 골라 둡니다. 모임은 매일 저녁 7시 반에 시작합니다.</p>
         </div>
         <div class="flow">
           <ol class="tt">
-            <li><time>전날</time><div><h3>참가 신청과 개최 확정</h3><p>단톡방에서 다음 날 모임에 참가를 신청합니다. 4명이 넘으면 개최를 확정해 알려 드립니다.</p></div></li>
+            <li><time>미리</time><div><h3>참가 신청과 개최 확정</h3><p>홈페이지에서 날짜를 골라 참가를 신청합니다. 신청이 4명이 되면 바로 개최 확정으로 표시되고, 단톡방에도 알려 드립니다.</p></div></li>
             <li><time>19:10</time><div><h3>도착과 테이블 배정</h3><p>호스트가 인원과 게임 경험을 보고 테이블을 나눕니다. 남녀가 고르게 섞이도록 앉습니다.</p></div></li>
             <li><time>19:30</time><div><h3>몸 푸는 게임</h3><p>규칙이 짧은 파티 게임으로 시작합니다. 처음 온 분도 바로 함께할 수 있습니다.</p></div></li>
             <li><time>20:10</time><div><h3>본 게임</h3><p>테이블마다 하고 싶은 게임을 골라 한두 판 합니다. 원하면 테이블을 옮겨도 됩니다.</p></div></li>
@@ -458,7 +488,8 @@ footer a:hover { text-decoration: underline; }
             <ul class="incl">
               <li>매일 열리는 모임 중 원하는 날에 참가</li>
               <li>모임에서 쓰는 보드게임과 호스트의 규칙 설명</li>
-              <li>회원 단톡방에서 모임 모집과 개최 안내</li>
+              <li>홈페이지에서 날짜별 참가 신청과 실시간 개최 현황</li>
+              <li>회원 단톡방에서 개최 안내</li>
               <li>하고 싶은 게임 요청</li>
             </ul>
             <a class="btn" href="#apply">회원 가입 신청</a>
@@ -512,7 +543,41 @@ footer a:hover { text-decoration: underline; }
     </div>
   </section>
 
-  <section class="sec alt" id="apply" aria-labelledby="apply-title">
+  <section class="sec alt" id="attend" aria-labelledby="attend-title">
+    <div class="wrap">
+      <p class="sec-label"><i aria-hidden="true"></i>모임 참가</p>
+      <div class="sec-body">
+        <div class="sec-head">
+          <h2 id="attend-title">회원이라면, 하고 싶은 날에 손을 드세요</h2>
+          <p>가입이 승인된 회원은 여기서 날짜를 골라 참가를 신청합니다. 그날 신청이 4명이 되면 모임이 확정되고, 아래 표와 첫 화면에 바로 표시됩니다. 표에는 인원수만 나오고 이름은 공개하지 않습니다.</p>
+        </div>
+        <div class="attend">
+          <div class="attend-left">
+            <ul class="board" id="board" aria-label="날짜별 참가 신청 현황"></ul>
+            <p class="live-note" id="liveNote">신청 현황을 불러오는 중입니다.</p>
+          </div>
+          <form class="frame attend-form" id="attendForm" novalidate>
+            <div class="form-top"><h3>참가 신청</h3><p>회원 전용</p></div>
+            <label for="a-date">모임 날짜 <b class="req">*</b>
+              <select id="a-date" name="date"></select>
+            </label>
+            <label for="a-name">이름 <b class="req">*</b>
+              <input id="a-name" name="name" autocomplete="name" placeholder="가입할 때 적은 이름">
+            </label>
+            <label for="a-phone">휴대폰 번호 <b class="req">*</b>
+              <input id="a-phone" name="phone" type="tel" autocomplete="tel" placeholder="가입할 때 적은 번호">
+              <small>회원 명단의 번호와 같아야 신청됩니다.</small>
+            </label>
+            <button class="btn" type="submit" id="attendBtn">이 날짜에 참가 신청</button>
+            <p class="msg" id="aMsg" hidden></p>
+            <p class="note">못 오게 되면 카카오톡 채널로 알려 주십시오. 아직 회원이 아니라면 <a href="#apply">회원 가입</a>을 먼저 신청해 주세요.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="apply" aria-labelledby="apply-title">
     <div class="wrap">
       <p class="sec-label"><i aria-hidden="true"></i>가입 신청</p>
       <div class="sec-body">
@@ -621,13 +686,13 @@ footer a:hover { text-decoration: underline; }
     </div>
   </section>
 
-  <section class="sec" id="faq" aria-labelledby="faq-title">
+  <section class="sec alt" id="faq" aria-labelledby="faq-title">
     <div class="wrap">
       <p class="sec-label"><i aria-hidden="true"></i><span id="faq-title">자주 묻는 질문</span></p>
       <div class="sec-body">
         <div class="faq">
           <details open><summary>보드게임을 거의 해 본 적이 없어도 괜찮을까요?</summary><p>괜찮습니다. 규칙이 짧은 게임부터 시작하고, 호스트가 규칙을 설명합니다. 신청서에 경험을 적어 주시면 비슷한 분들과 같은 테이블로 안내합니다.</p></details>
-          <details><summary>모임은 언제 열리나요?</summary><p>월요일부터 일요일까지 매일 열 수 있습니다. 그날 참가를 신청한 회원이 4명 이상이면 열리고, 4명이 안 되면 열리지 않습니다. 개최 여부는 회원 단톡방에서 미리 알려 드립니다.</p></details>
+          <details><summary>모임은 언제 열리나요?</summary><p>월요일부터 일요일까지 매일 열 수 있습니다. 그날 참가를 신청한 회원이 4명 이상이면 열리고, 4명이 안 되면 열리지 않습니다. 날짜별 신청 인원과 개최 확정 여부는 이 페이지의 모임 참가 표에서 실시간으로 볼 수 있습니다.</p></details>
           <details><summary>한 달에 몇 번까지 갈 수 있나요?</summary><p>한 달 참가 횟수 기준은 오픈 전에 안내합니다.</p></details>
           <details><summary>회원은 몇 명까지 받나요?</summary><p>남녀 합쳐 50명 남짓만 받습니다. 정원이 차면 다음 달 가입 대기로 안내해 드립니다.</p></details>
           <details><summary>혼자 가입해도 되나요?</summary><p>대부분 혼자 오십니다. 자리는 호스트가 정해 드리므로 어색할 틈이 없습니다.</p></details>
@@ -659,28 +724,105 @@ footer a:hover { text-decoration: underline; }
 (() => {
   /* 연결 주소: 카카오톡 채널은 써니 로테이션과 같은 채널을 씁니다. 바꾸려면 이 줄만 고치면 됩니다. */
   const KAKAO_URL = 'https://pf.kakao.com/_xgXueX/chat';
-  /* 온라인 접수 주소: 보드게임 전용 Apps Script를 만들면 여기에 넣습니다. 비어 있으면 신청 내용을 카카오톡으로 보내도록 안내합니다. */
-  const SUBMIT_URL = '';
+  /* 신청 서버 주소: apps-script/Code.gs를 웹 앱으로 배포한 뒤 나온 주소(https://script.google.com/macros/s/…/exec)를 넣습니다.
+     비어 있으면 가입·참가 신청을 카카오톡 채널로 받도록 안내합니다. */
+  const API_URL = '';
   document.querySelectorAll('[data-kakao]').forEach(a => { a.href = KAKAO_URL; });
   const $ = id => document.getElementById(id);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const go = id => $(id).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
 
-  /* 이번 주 모임: 오늘부터 7일, 매일 19:30 시작 */
+  /* 이번 주 모임: 오늘부터 7일, 매일 19:30 시작. 19:30이 지나면 다음 날부터 */
   const DOW = ['일', '월', '화', '수', '목', '금', '토'];
   const kstNow = new Date(Date.now() + 9 * 3600e3);
   const d = new Date(Date.UTC(kstNow.getUTCFullYear(), kstNow.getUTCMonth(), kstNow.getUTCDate()));
   if (kstNow.getUTCHours() * 60 + kstNow.getUTCMinutes() >= 19 * 60 + 30) d.setUTCDate(d.getUTCDate() + 1);
   const week = Array.from({ length: 7 }, () => {
     const w = d.getUTCDay(), m = d.getUTCMonth() + 1, day = d.getUTCDate();
-    const s = { w, dow: DOW[w], mmdd: String(m).padStart(2, '0') + '.' + String(day).padStart(2, '0'), long: `${m}월 ${day}일 ${DOW[w]}요일` };
+    const mmdd = String(m).padStart(2, '0') + '.' + String(day).padStart(2, '0');
+    const s = { id: d.toISOString().slice(0, 10), w, dow: DOW[w], mmdd, label: `${mmdd} (${DOW[w]}) 19:30`, long: `${m}월 ${day}일 ${DOW[w]}요일` };
     d.setUTCDate(d.getUTCDate() + 1); return s;
   });
-  $('sessions').innerHTML = week.map(s => `<li class="${s.w === 6 ? 'sat' : s.w === 0 ? 'sun' : ''}"><button type="button" data-w="${s.w}" aria-label="${s.long} 모임, 가입 신청서로 이동"><span class="sd">${s.mmdd}<small>${s.dow}</small><em>19:30</em></span><span class="tag">4명 모이면 개최</span></button></li>`).join('');
-  $('sessions').addEventListener('click', e => {
-    const b = e.target.closest('[data-w]'); if (!b) return;
-    const box = document.querySelector(`#days input[value="${DOW[+b.dataset.w]}"]`);
-    if (box) box.checked = true;
-    $('apply').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  const dayCls = s => s.w === 6 ? 'sat' : s.w === 0 ? 'sun' : '';
+  const byId = id => week.find(s => s.id === id) || week[0];
+
+  /* 날짜별 신청 인원: counts[날짜] = { n, f, m }. 서버에서 받기 전에는 loaded = false */
+  let MIN = 4, counts = {}, loaded = false, selected = week[0].id;
+  const cnt = s => counts[s.id] || { n: 0, f: 0, m: 0 };
+  const renderWeek = () => {
+    $('sessions').innerHTML = week.map(s => {
+      const c = cnt(s), ok = c.n >= MIN;
+      const tag = !loaded ? '<span class="tag">4명 모이면 개최</span>'
+        : ok ? `<span class="tag ok">개최 확정 · ${c.n}명</span>`
+        : `<span class="tag">${c.n}명 신청 · ${MIN - c.n}명 더</span>`;
+      return `<li class="${dayCls(s)}"><button type="button" data-go="${s.id}" aria-label="${s.long} 모임, 참가 신청으로 이동"><span class="sd">${s.mmdd}<small>${s.dow}</small><em>19:30</em></span>${tag}</button></li>`;
+    }).join('');
+  };
+  const renderBoard = () => {
+    $('board').innerHTML = week.map(s => {
+      const c = cnt(s), ok = loaded && c.n >= MIN;
+      const pips = Array.from({ length: MIN }, (_, i) => `<i class="${i < c.n ? 'on' : ''}"></i>`).join('');
+      const st = !loaded ? '4명 모이면 개최'
+        : ok ? `개최 확정 · ${c.n}명 (여 ${c.f} · 남 ${c.m})`
+        : c.n ? `${c.n}명 신청 (여 ${c.f} · 남 ${c.m}) · ${MIN - c.n}명 더 모이면 개최` : `아직 신청 없음 · ${MIN}명 모이면 개최`;
+      return `<li class="${dayCls(s)}${ok ? ' ok' : ''}"><button type="button" data-pick="${s.id}" aria-pressed="${s.id === selected}"><span class="bd">${s.mmdd}<small>${s.dow}</small></span><span class="pips" aria-hidden="true">${pips}</span><span class="st">${st}</span></button></li>`;
+    }).join('');
+  };
+  const aDate = $('a-date');
+  aDate.innerHTML = week.map(s => `<option value="${s.id}">${s.label}</option>`).join('');
+  const pick = id => { selected = id; aDate.value = id; renderBoard(); };
+  const renderAll = () => { renderWeek(); renderBoard(); };
+  $('sessions').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return; pick(b.dataset.go); go('attend'); });
+  $('board').addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (b) pick(b.dataset.pick); });
+  aDate.addEventListener('change', () => pick(aDate.value));
+  renderAll();
+
+  /* 신청 현황: 처음 열 때, 30초마다, 화면에 돌아올 때 갱신 */
+  const hhmm = () => { const t = new Date(); return `${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}`; };
+  const applyStatus = res => {
+    if (!res || !res.counts) return;
+    counts = res.counts; if (res.min) MIN = res.min; loaded = true;
+    renderAll();
+    $('liveNote').textContent = `신청 현황 ${hhmm()} 기준`;
+  };
+  const loadStatus = () => {
+    if (!API_URL) { $('liveNote').textContent = '온라인 신청을 여는 중입니다. 지금은 카카오톡 채널로 참가 신청을 받습니다.'; return; }
+    fetch(API_URL).then(r => r.json()).then(applyStatus)
+      .catch(() => { $('liveNote').textContent = '신청 현황을 불러오지 못했습니다. 잠시 후 다시 확인해 주십시오.'; });
+  };
+  loadStatus();
+  if (API_URL) {
+    setInterval(() => { if (!document.hidden) loadStatus(); }, 30000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) loadStatus(); });
+  }
+
+  /* 참가 신청: 회원 명단의 이름·번호와 맞으면 접수 */
+  const aMsg = $('aMsg');
+  const say = (el, cls, text) => { el.hidden = false; el.className = 'msg' + (cls ? ' ' + cls : ''); el.textContent = text; };
+  $('attendForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const s = byId(aDate.value), name = $('a-name').value.trim(), phone = $('a-phone').value.trim();
+    const problems = [];
+    if (!name) problems.push('이름');
+    if (!/^01\d-?\d{3,4}-?\d{4}$/.test(phone)) problems.push('휴대폰 번호');
+    if (problems.length) return say(aMsg, 'err', `${problems.join(', ')}을(를) 확인해 주십시오.`);
+    if (!API_URL) return say(aMsg, '', `온라인 참가 신청을 여는 중입니다. 카카오톡 채널로 "${s.label} 참가, ${name}"이라고 보내 주십시오.`);
+    const btn = $('attendBtn');
+    btn.disabled = true; btn.textContent = '신청 중…';
+    fetch(API_URL, { method: 'POST', body: new URLSearchParams({ service: 'attend', date: s.id, name, phone }) })
+      .then(r => r.json())
+      .then(res => {
+        applyStatus(res);
+        if (res.ok) {
+          const n = cnt(s).n;
+          say(aMsg, 'ok', `${s.label} 모임에 참가 신청되었습니다. 지금 ${n}명입니다. ` + (n >= MIN ? '모임 개최가 확정되었습니다.' : `${MIN - n}명 더 모이면 개최됩니다.`));
+        } else if (res.reason === 'not_member') say(aMsg, 'err', '회원 명단에서 이 이름과 번호를 찾지 못했습니다. 가입이 승인된 뒤에 신청할 수 있습니다. 번호를 다시 확인하시거나 카카오톡 채널로 문의해 주십시오.');
+        else if (res.reason === 'dup') say(aMsg, 'err', `이미 ${s.label} 모임에 신청하셨습니다.`);
+        else if (res.reason === 'closed') say(aMsg, 'err', '신청할 수 없는 날짜입니다. 다른 날짜를 골라 주십시오.');
+        else throw new Error('rejected');
+      })
+      .catch(() => say(aMsg, 'err', '신청을 전송하지 못했습니다. 잠시 후 다시 시도하시거나 카카오톡 채널로 문의해 주십시오.'))
+      .finally(() => { btn.disabled = false; btn.textContent = '이 날짜에 참가 신청'; });
   });
 
   /* 신청서 요일 선택: 월요일부터 */
@@ -773,7 +915,7 @@ footer a:hover { text-decoration: underline; }
     if (problems.length) { msg.className = 'msg err'; msg.textContent = `${problems.join(', ')}을(를) 확인해 주십시오.`; return; }
     if ($('f-website').value) return;
     const text = buildText(f);
-    if (!SUBMIT_URL) {
+    if (!API_URL) {
       msg.className = 'msg ok';
       msg.textContent = '신청 내용이 준비되었습니다. 온라인 접수를 여는 중이라, 지금은 카카오톡 채널로 받고 있습니다.';
       $('handoffText').textContent = text;
@@ -783,8 +925,8 @@ footer a:hover { text-decoration: underline; }
     const btn = $('submitBtn');
     btn.disabled = true; btn.textContent = '전송 중…';
     msg.className = 'msg'; msg.textContent = '신청서를 전송하고 있습니다.';
-    const body = new URLSearchParams({ service: 'boardgame', name: f.name.value.trim(), birth: y, gender: f.gender.value, phone: f.phone.value.trim(), days: picked('days').join(', '), exp: f.exp.value, kinds: picked('kind').join(', '), fav: f.fav.value.trim(), source: f.source.value, amount: '월 20,000원' });
-    fetch(SUBMIT_URL, { method: 'POST', body }).then(r => r.json()).then(res => {
+    const body = new URLSearchParams({ service: 'join', name: f.name.value.trim(), birth: y, gender: f.gender.value, phone: f.phone.value.trim(), days: picked('days').join(', '), exp: f.exp.value, kinds: picked('kind').join(', '), fav: f.fav.value.trim(), source: f.source.value, website: $('f-website').value });
+    fetch(API_URL, { method: 'POST', body }).then(r => r.json()).then(res => {
       if (!res.ok) throw new Error('rejected');
       msg.className = 'msg ok';
       msg.textContent = `${f.name.value.trim()}님의 가입 신청이 접수되었습니다. 24시간 이내에 연락드리겠습니다.`;
