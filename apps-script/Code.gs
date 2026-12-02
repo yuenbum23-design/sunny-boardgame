@@ -145,7 +145,7 @@ function sheet_(name, headers) {
 }
 function notify_(subject, body) {
   const to = Session.getEffectiveUser().getEmail();
-  if (to) MailApp.sendEmail(to, subject, body);
+  if (to) MailApp.sendEmail({ to: to, subject: subject, body: body, name: '써니 보드게임' });
 }
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
