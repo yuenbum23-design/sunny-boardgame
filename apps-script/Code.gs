@@ -53,7 +53,7 @@ function join_(p) {
   sheet_(SHEET_MEMBERS, MEMBER_HEADERS).appendRow(row);
   notify_('[써니 보드게임] 가입 신청 · ' + name,
     MEMBER_HEADERS.slice(0, -1).map((h, i) => h + ': ' + String(row[i]).replace(/^'/, '')).join('\n') +
-    '\n\n승인하려면 스프레드시트 \'' + SHEET_MEMBERS + '\' 시트의 \'승인\' 칸에 O 를 적어 주세요.\n' + SpreadsheetApp.getActive().getUrl());
+    '\n\n승인하려면 스프레드시트 \'' + SHEET_MEMBERS + '\' 시트의 \'승인\' 칸에 O 를 적어 주세요.\n' + ss_().getUrl());
   return { ok: true };
 }
 
@@ -73,7 +73,7 @@ function attend_(p) {
   const n = (st.counts[date] || {}).n || 0;
   if (n === MIN_PEOPLE) {
     notify_('[써니 보드게임] ' + date + ' 모임 개최 확정 (' + n + '명)',
-      date + ' ' + START + ' 모임 신청이 ' + n + '명이 되어 개최가 확정되었습니다.\n회원 단톡방에 안내해 주세요.\n' + SpreadsheetApp.getActive().getUrl());
+      date + ' ' + START + ' 모임 신청이 ' + n + '명이 되어 개최가 확정되었습니다.\n회원 단톡방에 안내해 주세요.\n' + ss_().getUrl());
   }
   return Object.assign({ ok: true }, st);
 }
@@ -121,8 +121,19 @@ function upcoming_() {
 }
 
 /* 도움 함수 */
+// 스프레드시트: 시트에 붙은 스크립트면 그 시트를, 따로 만든 스크립트면 처음 실행할 때 '써니 보드게임 신청' 시트를 만들어 씁니다
+function ss_() {
+  const bound = SpreadsheetApp.getActive();
+  if (bound) return bound;
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('SHEET_ID');
+  if (id) return SpreadsheetApp.openById(id);
+  const ss = SpreadsheetApp.create('써니 보드게임 신청');
+  props.setProperty('SHEET_ID', ss.getId());
+  return ss;
+}
 function sheet_(name, headers) {
-  const ss = SpreadsheetApp.getActive();
+  const ss = ss_();
   let sh = ss.getSheetByName(name);
   if (!sh) {
     sh = ss.insertSheet(name);
@@ -149,5 +160,7 @@ function dateStr_(v) { return v instanceof Date ? Utilities.formatDate(v, TZ, 'y
 function setup() {
   sheet_(SHEET_MEMBERS, MEMBER_HEADERS);
   sheet_(SHEET_ATTEND, ATTEND_HEADERS);
-  console.log('시트 준비 완료. 메일 받을 주소: ' + Session.getEffectiveUser().getEmail());
+  const first = ss_().getSheetByName('Sheet1') || ss_().getSheetByName('시트1');
+  if (first && ss_().getSheets().length > 1) ss_().deleteSheet(first);
+  console.log('시트 준비 완료: ' + ss_().getUrl() + ' / 메일 받을 주소: ' + Session.getEffectiveUser().getEmail());
 }
